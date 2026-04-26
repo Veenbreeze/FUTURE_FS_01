@@ -2,30 +2,19 @@ import { motion } from "framer-motion";
 import { Code2, Rocket, Target } from "lucide-react";
 import { Section } from "./Section";
 import profilePic from "@/assets/profile.jpg";
-
-const values = [
-  {
-    icon: Code2,
-    title: "Clean code",
-    desc: "I write readable, maintainable code that scales with the product.",
-  },
-  {
-    icon: Rocket,
-    title: "Ship fast",
-    desc: "Bias for action — iterate quickly, learn from real users.",
-  },
-  {
-    icon: Target,
-    title: "Detail obsessed",
-    desc: "Every pixel, every interaction, every millisecond matters.",
-  },
-];
+import { useI18n } from "@/lib/i18n";
 
 export function About() {
+  const { t } = useI18n();
+  const values = [
+    { icon: Code2, title: t("about.v1.t"), desc: t("about.v1.d") },
+    { icon: Rocket, title: t("about.v2.t"), desc: t("about.v2.d") },
+    { icon: Target, title: t("about.v3.t"), desc: t("about.v3.d") },
+  ];
+
   return (
-    <Section id="about" eyebrow="About me" title="Building the web, one commit at a time.">
+    <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")}>
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Profile picture */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -46,11 +35,10 @@ export function About() {
           </div>
           <div className="absolute -bottom-3 -right-3 glass rounded-2xl px-3 py-2 text-xs font-mono">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 mr-2 animate-pulse" />
-            Open to work
+            {t("about.openToWork")}
           </div>
         </motion.div>
 
-        {/* Bio + values */}
         <div className="lg:col-span-8 grid md:grid-cols-5 gap-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -60,20 +48,12 @@ export function About() {
             className="md:col-span-3 space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed"
           >
             <p>
-              I'm a passionate <span className="text-foreground">Full Stack Web Developer</span>{" "}
-              who loves turning ideas into elegant, performant products. My toolkit spans
-              the entire stack — from crafting beautiful React interfaces to designing
-              robust Node.js APIs and database layers.
+              {t("about.p1a")}
+              <span className="text-foreground">{t("about.p1role")}</span>
+              {t("about.p1b")}
             </p>
-            <p>
-              I'm currently sharpening my craft as a Full Stack Intern at{" "}
-              <span className="text-foreground">Future Interns</span>, where I collaborate
-              on real-world projects and ship features that users actually use.
-            </p>
-            <p>
-              My goal? To join a team where I can grow, contribute meaningfully, and help
-              build products that people love.
-            </p>
+            <p>{t("about.p2")}</p>
+            <p>{t("about.p3")}</p>
           </motion.div>
 
           <div className="md:col-span-2 space-y-4">

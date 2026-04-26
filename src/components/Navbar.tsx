@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
+import { useI18n } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 
 export function Navbar() {
+  const { t, lang, setLang } = useI18n();
+  const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { href: "#about", label: t("nav.about") },
+    { href: "#skills", label: t("nav.skills") },
+    { href: "#projects", label: t("nav.projects") },
+    { href: "#experience", label: t("nav.experience") },
+    { href: "#contact", label: t("nav.contact") },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -35,7 +39,7 @@ export function Navbar() {
       <div className="mx-auto max-w-6xl px-5">
         <div
           className={cn(
-            "flex items-center justify-between rounded-2xl px-5 py-3 transition-all",
+            "flex items-center justify-between rounded-2xl px-5 py-3 transition-all gap-3",
             scrolled ? "glass shadow-elegant" : "bg-transparent",
           )}
         >
@@ -58,29 +62,45 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setLang(lang === "en" ? "sw" : "en")}
+              aria-label="Toggle language"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full glass px-3 py-2 text-xs font-medium text-foreground hover:border-primary/50 transition-colors"
+            >
+              <Languages size={14} />
+              {lang.toUpperCase()}
+            </button>
+            <button
+              onClick={toggle}
+              aria-label="Toggle theme"
+              className="inline-flex items-center justify-center rounded-full glass h-9 w-9 text-foreground hover:border-primary/50 transition-colors"
+            >
+              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
+
             <a
               href="/resume.pdf"
               download="Victor-io-Resume.pdf"
-              className="inline-flex items-center rounded-full glass px-4 py-2 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
+              className="hidden md:inline-flex items-center rounded-full glass px-4 py-2 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
             >
-              Resume
+              {t("nav.resume")}
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow hover:scale-[1.03] transition-transform"
+              className="hidden md:inline-flex items-center rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow hover:scale-[1.03] transition-transform"
             >
-              Hire me
+              {t("nav.hire")}
             </a>
-          </div>
 
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            <button
+              className="md:hidden p-2 text-foreground"
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
 
         {open && (
@@ -99,6 +119,12 @@ export function Navbar() {
                 {l.label}
               </a>
             ))}
+            <button
+              onClick={() => setLang(lang === "en" ? "sw" : "en")}
+              className="text-left px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground"
+            >
+              {lang === "en" ? "Swahili" : "English"}
+            </button>
           </motion.div>
         )}
       </div>
