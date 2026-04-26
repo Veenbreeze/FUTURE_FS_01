@@ -37,7 +37,7 @@ export function Projects() {
   ];
 
   return (
-    <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")}>
+    <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} className="section-projects">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p, i) => (
           <motion.article

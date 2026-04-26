@@ -13,7 +13,7 @@ export function Skills() {
   ];
 
   return (
-    <Section id="skills" eyebrow={t("skills.eyebrow")} title={t("skills.title")}>
+    <Section id="skills" eyebrow={t("skills.eyebrow")} title={t("skills.title")} className="section-skills">
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {groups.map((g, i) => (
           <motion.div
