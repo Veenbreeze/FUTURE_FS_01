@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Mail, Sparkles } from "lucide-react";
 
 export function Hero() {
   return (
@@ -64,6 +64,14 @@ export function Hero() {
           >
             <Mail size={16} />
             Contact Me
+          </a>
+          <a
+            href="/resume.pdf"
+            download="Victor-io-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full glass px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
+          >
+            <Download size={16} />
+            Download CV
           </a>
         </motion.div>
 
