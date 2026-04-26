@@ -16,7 +16,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("py-24 md:py-32 px-5 scroll-mt-24", className)}>
+    <section id={id} className={cn("section-tint py-24 md:py-32 px-5 scroll-mt-24", className)}>
       <div className="mx-auto max-w-6xl">
         {(eyebrow || title) && (
           <motion.div
