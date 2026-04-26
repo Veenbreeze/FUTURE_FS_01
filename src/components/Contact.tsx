@@ -108,6 +108,7 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           onSubmit={handleSubmit}
+          ref={formRef}
           className="lg:col-span-3 glass rounded-3xl p-6 md:p-8 space-y-5"
         >
           <div className="grid sm:grid-cols-2 gap-5">
