@@ -31,15 +31,16 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-:root {
+/* Default (dark) */
+:root,
+:root.dark {
   --radius: 0.75rem;
 
-  /* Dark-only portfolio palette */
   --background: oklch(0.16 0.02 270);
   --foreground: oklch(0.97 0.01 270);
 
@@ -51,7 +52,6 @@
   --popover: oklch(0.20 0.025 270);
   --popover-foreground: oklch(0.97 0.01 270);
 
-  /* Electric blue/violet accent */
   --primary: oklch(0.68 0.20 270);
   --primary-foreground: oklch(0.14 0.02 270);
   --primary-glow: oklch(0.75 0.18 235);
@@ -74,6 +74,49 @@
   --shadow-glow: 0 10px 40px -10px oklch(0.68 0.20 270 / 0.5);
   --shadow-elegant: 0 20px 50px -20px oklch(0.05 0.02 270 / 0.7);
   --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.30 0.12 270 / 0.35), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 30%, oklch(0.30 0.12 235 / 0.20), transparent);
+}
+
+/* Light theme */
+:root.light {
+  --background: oklch(0.99 0.005 270);
+  --foreground: oklch(0.20 0.02 270);
+
+  --surface: oklch(0.97 0.01 270);
+  --surface-elevated: oklch(0.95 0.012 270);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.02 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.02 270);
+
+  --primary: oklch(0.55 0.22 270);
+  --primary-foreground: oklch(0.99 0.005 270);
+  --primary-glow: oklch(0.62 0.20 235);
+
+  --secondary: oklch(0.94 0.01 270);
+  --secondary-foreground: oklch(0.20 0.02 270);
+  --muted: oklch(0.95 0.008 270);
+  --muted-foreground: oklch(0.45 0.02 270);
+  --accent: oklch(0.92 0.03 270);
+  --accent-foreground: oklch(0.20 0.02 270);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0.005 270);
+  --border: oklch(0.20 0.02 270 / 12%);
+  --input: oklch(0.20 0.02 270 / 14%);
+  --ring: oklch(0.55 0.22 270);
+
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-text: linear-gradient(135deg, oklch(0.20 0.02 270), oklch(0.55 0.22 270));
+  --shadow-glow: 0 10px 40px -10px oklch(0.55 0.22 270 / 0.35);
+  --shadow-elegant: 0 20px 50px -20px oklch(0.20 0.02 270 / 0.18);
+
+  --bg-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.55 0.22 270 / 0.10), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 30%, oklch(0.55 0.22 235 / 0.08), transparent);
 }
 
 @layer base {
@@ -89,11 +132,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.30 0.12 270 / 0.35), transparent),
-      radial-gradient(ellipse 60% 40% at 80% 30%, oklch(0.30 0.12 235 / 0.20), transparent);
+    background-image: var(--bg-image);
     background-attachment: fixed;
   }
 
@@ -128,7 +168,7 @@
   .shadow-elegant { box-shadow: var(--shadow-elegant); }
 
   .glass {
-    background-color: oklch(0.20 0.025 270 / 0.6);
+    background-color: color-mix(in oklab, var(--color-card) 70%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--color-border);
@@ -136,8 +176,8 @@
 
   .grid-pattern {
     background-image:
-      linear-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+      linear-gradient(color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 }
