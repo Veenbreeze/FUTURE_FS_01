@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail, Sparkles } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero() {
+  const { t } = useI18n();
   return (
     <section
       id="home"
@@ -18,7 +20,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-muted-foreground mb-8"
         >
           <Sparkles size={12} className="text-primary-glow" />
-          Available for internships & junior roles
+          {t("hero.badge")}
         </motion.div>
 
         <motion.h1
@@ -27,11 +29,11 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tighter leading-[1.02]"
         >
-          <span className="text-gradient">Hi, I'm </span>
+          <span className="text-gradient">{t("hero.greet")}</span>
           <span className="text-gradient-primary">victor.io</span>
           <br />
-          <span className="text-foreground/90">Full Stack</span>{" "}
-          <span className="text-foreground/40">Developer.</span>
+          <span className="text-foreground/90">{t("hero.role1")}</span>{" "}
+          <span className="text-foreground/40">{t("hero.role2")}</span>
         </motion.h1>
 
         <motion.p
@@ -40,9 +42,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.25 }}
           className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed"
         >
-          I design and build fast, accessible web experiences end-to-end —
-          from pixel-perfect interfaces to scalable APIs. Crafting digital
-          products that feel as good as they look.
+          {t("hero.desc")}
         </motion.p>
 
         <motion.div
@@ -55,7 +55,7 @@ export function Hero() {
             href="#projects"
             className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-glow hover:scale-[1.03] transition-transform"
           >
-            View Projects
+            {t("hero.viewProjects")}
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </a>
           <a
@@ -63,7 +63,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full glass px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
           >
             <Mail size={16} />
-            Contact Me
+            {t("hero.contactMe")}
           </a>
           <a
             href="/resume.pdf"
@@ -71,7 +71,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full glass px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
           >
             <Download size={16} />
-            Download CV
+            {t("hero.downloadCV")}
           </a>
         </motion.div>
 
@@ -82,9 +82,9 @@ export function Hero() {
           className="mt-20 grid grid-cols-3 gap-8 max-w-md"
         >
           {[
-            { k: "2+", v: "Years coding" },
-            { k: "10+", v: "Projects shipped" },
-            { k: "∞", v: "Cups of coffee" },
+            { k: "2+", v: t("hero.stat1") },
+            { k: "10+", v: t("hero.stat2") },
+            { k: "∞", v: t("hero.stat3") },
           ].map((s) => (
             <div key={s.v}>
               <div className="text-2xl md:text-3xl font-semibold text-gradient-primary font-display">

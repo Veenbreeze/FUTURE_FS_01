@@ -1,37 +1,43 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { Section } from "./Section";
-
-const projects = [
-  {
-    title: "TaskFlow — Productivity App",
-    desc: "Full-stack task manager with real-time sync, drag-and-drop boards, and team collaboration. JWT auth and role-based access.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
-    demo: "#",
-    github: "#",
-    color: "from-blue-500/20 to-violet-500/20",
-  },
-  {
-    title: "ShopWave — E-commerce",
-    desc: "Modern storefront with Stripe checkout, product search, dynamic cart, and an admin dashboard for inventory management.",
-    tech: ["React", "Express", "MySQL", "Stripe API", "Tailwind"],
-    demo: "#",
-    github: "#",
-    color: "from-violet-500/20 to-fuchsia-500/20",
-  },
-  {
-    title: "DevConnect — Social Platform",
-    desc: "A community platform for developers — profiles, posts, follows, and a live chat. Optimized for speed and accessibility.",
-    tech: ["React", "Node.js", "MongoDB", "REST API", "JWT"],
-    demo: "#",
-    github: "#",
-    color: "from-cyan-500/20 to-blue-500/20",
-  },
-];
+import { useI18n } from "@/lib/i18n";
 
 export function Projects() {
+  const { t, lang } = useI18n();
+
+  const projects = [
+    {
+      title: "TaskFlow — Productivity App",
+      desc: lang === "sw"
+        ? "Programu kamili ya kusimamia kazi yenye usawazishaji wa wakati halisi, mbao za drag-and-drop na ushirikiano wa timu. JWT auth na ufikiaji wa kulingana na jukumu."
+        : "Full-stack task manager with real-time sync, drag-and-drop boards, and team collaboration. JWT auth and role-based access.",
+      tech: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
+      demo: "#", github: "#",
+      color: "from-blue-500/20 to-violet-500/20",
+    },
+    {
+      title: "ShopWave — E-commerce",
+      desc: lang === "sw"
+        ? "Duka la kisasa lenye Stripe checkout, utafutaji wa bidhaa, kikapu cha nguvu, na dashibodi ya msimamizi kwa usimamizi wa hisa."
+        : "Modern storefront with Stripe checkout, product search, dynamic cart, and an admin dashboard for inventory management.",
+      tech: ["React", "Express", "MySQL", "Stripe API", "Tailwind"],
+      demo: "#", github: "#",
+      color: "from-violet-500/20 to-fuchsia-500/20",
+    },
+    {
+      title: "DevConnect — Social Platform",
+      desc: lang === "sw"
+        ? "Jukwaa la jamii kwa watengenezaji — wasifu, machapisho, kufuata, na mazungumzo ya moja kwa moja. Imeboreshwa kwa kasi na ufikivu."
+        : "A community platform for developers — profiles, posts, follows, and a live chat. Optimized for speed and accessibility.",
+      tech: ["React", "Node.js", "MongoDB", "REST API", "JWT"],
+      demo: "#", github: "#",
+      color: "from-cyan-500/20 to-blue-500/20",
+    },
+  ];
+
   return (
-    <Section id="projects" eyebrow="Selected work" title="Projects I'm proud of.">
+    <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")}>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p, i) => (
           <motion.article
@@ -60,12 +66,12 @@ export function Projects() {
               <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{p.desc}</p>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
-                {p.tech.map((t) => (
+                {p.tech.map((tech) => (
                   <span
-                    key={t}
+                    key={tech}
                     className="text-[11px] font-mono px-2 py-1 rounded-md bg-secondary text-muted-foreground border border-border"
                   >
-                    {t}
+                    {tech}
                   </span>
                 ))}
               </div>
@@ -75,13 +81,13 @@ export function Projects() {
                   href={p.demo}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-primary px-3 py-2 text-xs font-medium text-primary-foreground hover:scale-[1.03] transition-transform"
                 >
-                  <ExternalLink size={13} /> Live Demo
+                  <ExternalLink size={13} /> {t("projects.demo")}
                 </a>
                 <a
                   href={p.github}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-secondary/50 px-3 py-2 text-xs font-medium text-foreground hover:border-primary/50 transition-colors"
                 >
-                  <Github size={13} /> GitHub
+                  <Github size={13} /> {t("projects.github")}
                 </a>
               </div>
             </div>

@@ -1,33 +1,19 @@
 import { motion } from "framer-motion";
 import { Layout, Server, Database, Wrench } from "lucide-react";
 import { Section } from "./Section";
-
-const groups = [
-  {
-    icon: Layout,
-    title: "Frontend",
-    skills: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind"],
-  },
-  {
-    icon: Server,
-    title: "Backend",
-    skills: ["Node.js", "Express", "REST APIs", "JWT Auth"],
-  },
-  {
-    icon: Database,
-    title: "Database",
-    skills: ["MongoDB", "MySQL", "PostgreSQL", "Mongoose"],
-  },
-  {
-    icon: Wrench,
-    title: "Tools",
-    skills: ["Git", "GitHub", "Postman", "VS Code", "Vite", "Figma"],
-  },
-];
+import { useI18n } from "@/lib/i18n";
 
 export function Skills() {
+  const { t } = useI18n();
+  const groups = [
+    { icon: Layout, title: t("skills.frontend"), skills: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind"] },
+    { icon: Server, title: t("skills.backend"), skills: ["Node.js", "Express", "REST APIs", "JWT Auth"] },
+    { icon: Database, title: t("skills.database"), skills: ["MongoDB", "MySQL", "PostgreSQL", "Mongoose"] },
+    { icon: Wrench, title: t("skills.tools"), skills: ["Git", "GitHub", "Postman", "VS Code", "Vite", "Figma"] },
+  ];
+
   return (
-    <Section id="skills" eyebrow="Skills" title="My technical toolkit.">
+    <Section id="skills" eyebrow={t("skills.eyebrow")} title={t("skills.title")}>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {groups.map((g, i) => (
           <motion.div

@@ -1,6 +1,8 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="border-t border-border px-5 py-10">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-5">
@@ -12,7 +14,7 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} victor.io — Designed & built with care.
+          © {new Date().getFullYear()} victor.io — {t("footer.copy")}
         </p>
 
         <div className="flex items-center gap-2">
