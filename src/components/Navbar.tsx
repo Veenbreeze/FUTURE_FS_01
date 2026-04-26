@@ -58,12 +58,21 @@ export function Navbar() {
             ))}
           </nav>
 
-          <a
-            href="#contact"
-            className="hidden md:inline-flex items-center rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow hover:scale-[1.03] transition-transform"
-          >
-            Hire me
-          </a>
+          <div className="hidden md:flex items-center gap-2">
+            <a
+              href="/resume.pdf"
+              download="Victor-io-Resume.pdf"
+              className="inline-flex items-center rounded-full glass px-4 py-2 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
+            >
+              Resume
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow hover:scale-[1.03] transition-transform"
+            >
+              Hire me
+            </a>
+          </div>
 
           <button
             className="md:hidden p-2 text-foreground"
