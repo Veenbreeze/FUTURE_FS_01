@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
+import emailjs from "@emailjs/browser";
 import { Section } from "./Section";
+import { EMAILJS_CONFIG } from "@/lib/emailjs-config";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -19,8 +21,9 @@ const socials = [
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const data = {
@@ -33,12 +36,36 @@ export function Contact() {
       toast.error(result.error.issues[0]?.message ?? "Invalid input");
       return;
     }
+
+    if (
+      EMAILJS_CONFIG.serviceId === "YOUR_SERVICE_ID" ||
+      EMAILJS_CONFIG.publicKey === "YOUR_PUBLIC_KEY"
+    ) {
+      toast.error("EmailJS isn't configured yet. Add your keys in src/lib/emailjs-config.ts");
+      return;
+    }
+
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await emailjs.send(
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
+        {
+          from_name: data.name,
+          from_email: data.email,
+          message: data.message,
+          to_email: "hello@victor.io",
+        },
+        { publicKey: EMAILJS_CONFIG.publicKey },
+      );
       toast.success("Message sent! I'll get back to you soon.");
-      (e.target as HTMLFormElement).reset();
-    }, 800);
+      formRef.current?.reset();
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      toast.error("Couldn't send message. Please try again or email me directly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -81,6 +108,7 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           onSubmit={handleSubmit}
+          ref={formRef}
           className="lg:col-span-3 glass rounded-3xl p-6 md:p-8 space-y-5"
         >
           <div className="grid sm:grid-cols-2 gap-5">
