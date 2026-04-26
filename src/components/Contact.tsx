@@ -62,7 +62,7 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" eyebrow={t("contact.eyebrow")} title={t("contact.title")}>
+    <Section id="contact" eyebrow={t("contact.eyebrow")} title={t("contact.title")} className="section-contact">
       <div className="grid lg:grid-cols-5 gap-8">
         <motion.div
           initial={{ opacity: 0, x: -30 }}

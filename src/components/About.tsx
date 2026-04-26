@@ -13,7 +13,7 @@ export function About() {
   ];
 
   return (
-    <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")}>
+    <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")} className="section-about">
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}

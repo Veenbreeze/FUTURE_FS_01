@@ -18,7 +18,7 @@ export function Experience() {
       ];
 
   return (
-    <Section id="experience" eyebrow={t("exp.eyebrow")} title={t("exp.title")}>
+    <Section id="experience" eyebrow={t("exp.eyebrow")} title={t("exp.title")} className="section-experience">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
