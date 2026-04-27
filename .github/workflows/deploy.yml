@@ -33,6 +33,26 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Fix index.html for GitHub Pages
+        run: |
+          # Get the actual asset filenames
+          CSS_FILE=$(ls dist/client/assets/*.css | head -1)
+          JS_FILES=$(ls dist/client/assets/*.js | tr '\n' ' ')
+          
+          # Update the HTML with correct paths
+          sed -i 's|href="/vite.svg"|href="/FUTURE_FS_01/vite.svg"|g' dist/client/index.html
+          sed -i 's|src="/src/main.tsx"||g' dist/client/index.html
+          
+          # Add CSS link
+          CSS_FILENAME=$(basename "$CSS_FILE")
+          echo "<link rel=\"stylesheet\" href=\"/FUTURE_FS_01/assets/$CSS_FILENAME\">" >> dist/client/index.html
+          
+          # Add JS scripts
+          for js_file in $JS_FILES; do
+            JS_FILENAME=$(basename "$js_file")
+            echo "<script type=\"module\" src=\"/FUTURE_FS_01/assets/$JS_FILENAME\"></script>" >> dist/client/index.html
+          done
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
