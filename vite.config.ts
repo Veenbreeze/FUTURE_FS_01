@@ -8,6 +8,6 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   vite: {
-    base: '/victor-s-digital-canvas/',
+    base: '/FUTURE_FS_01/',
   },
 });
