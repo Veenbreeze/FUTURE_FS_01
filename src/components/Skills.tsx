@@ -6,14 +6,35 @@ import { useI18n } from "@/lib/i18n";
 export function Skills() {
   const { t } = useI18n();
   const groups = [
-    { icon: Layout, title: t("skills.frontend"), skills: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind"] },
-    { icon: Server, title: t("skills.backend"), skills: ["Node.js", "Express", "REST APIs", "JWT Auth"] },
-    { icon: Database, title: t("skills.database"), skills: ["MongoDB", "MySQL", "PostgreSQL", "Mongoose"] },
-    { icon: Wrench, title: t("skills.tools"), skills: ["Git", "GitHub", "Postman", "VS Code", "Vite", "Figma"] },
+    {
+      icon: Layout,
+      title: t("skills.frontend"),
+      skills: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind"],
+    },
+    {
+      icon: Server,
+      title: t("skills.backend"),
+      skills: ["Node.js", "Express", "REST APIs", "JWT Auth", "Django", "PHP"],
+    },
+    {
+      icon: Database,
+      title: t("skills.database"),
+      skills: ["MongoDB", "MySQL", "PostgreSQL", "Mongoose"],
+    },
+    {
+      icon: Wrench,
+      title: t("skills.tools"),
+      skills: ["Git", "GitHub", "Postman", "VS Code", "Vite", "Figma"],
+    },
   ];
 
   return (
-    <Section id="skills" eyebrow={t("skills.eyebrow")} title={t("skills.title")} className="section-skills">
+    <Section
+      id="skills"
+      eyebrow={t("skills.eyebrow")}
+      title={t("skills.title")}
+      className="section-skills"
+    >
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {groups.map((g, i) => (
           <motion.div

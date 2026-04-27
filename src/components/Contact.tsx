@@ -15,12 +15,24 @@ const schema = z.object({
 });
 
 const socials = [
-  { icon: Github, label: "GitHub", href: "https://github.com" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
-  { icon: Mail, label: "Email", href: "mailto:hello@victor.io" },
+  {
+    icon: Github,
+    label: "GitHub",
+    href: "https://github.com/Veenbreeze",
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/victor-mpambije-182931356/",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    href: "mpambijevictor04@gmail.com",
+  },
 ];
 
-const TO_EMAIL = "hello@victor.io";
+const TO_EMAIL = "mpambijevictor04@gmail.com";
 
 export function Contact() {
   const { t } = useI18n();
@@ -45,12 +57,9 @@ export function Contact() {
     try {
       // Use sendForm so EmailJS template variables auto-map from input `name` attributes:
       //   {{from_name}}, {{from_email}}, {{message}}, {{to_email}}
-      await emailjs.sendForm(
-        EMAILJS_CONFIG.serviceId,
-        EMAILJS_CONFIG.templateId,
-        form,
-        { publicKey: EMAILJS_CONFIG.publicKey },
-      );
+      await emailjs.sendForm(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, form, {
+        publicKey: EMAILJS_CONFIG.publicKey,
+      });
       toast.success(t("contact.success"));
       formRef.current?.reset();
     } catch (err) {
@@ -62,7 +71,12 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" eyebrow={t("contact.eyebrow")} title={t("contact.title")} className="section-contact">
+    <Section
+      id="contact"
+      eyebrow={t("contact.eyebrow")}
+      title={t("contact.title")}
+      className="section-contact"
+    >
       <div className="grid lg:grid-cols-5 gap-8">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -86,7 +100,9 @@ export function Contact() {
                   <s.icon size={16} className="text-primary-foreground" />
                 </div>
                 <span className="text-sm font-medium text-foreground">{s.label}</span>
-                <span className="ml-auto text-muted-foreground group-hover:text-foreground text-sm">→</span>
+                <span className="ml-auto text-muted-foreground group-hover:text-foreground text-sm">
+                  →
+                </span>
               </a>
             ))}
           </div>
@@ -105,8 +121,18 @@ export function Contact() {
           <input type="hidden" name="to_email" value={TO_EMAIL} />
 
           <div className="grid sm:grid-cols-2 gap-5">
-            <Field label={t("contact.name")} name="from_name" type="text" placeholder={t("contact.namePh")} />
-            <Field label={t("contact.email")} name="from_email" type="email" placeholder="you@example.com" />
+            <Field
+              label={t("contact.name")}
+              name="from_name"
+              type="text"
+              placeholder={t("contact.namePh")}
+            />
+            <Field
+              label={t("contact.email")}
+              name="from_email"
+              type="email"
+              placeholder="you@example.com"
+            />
           </div>
           <div>
             <label className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
@@ -125,7 +151,13 @@ export function Contact() {
             disabled={submitting}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-glow hover:scale-[1.03] transition-transform disabled:opacity-60"
           >
-            {submitting ? t("contact.sending") : (<>{t("contact.send")} <Send size={15} /></>)}
+            {submitting ? (
+              t("contact.sending")
+            ) : (
+              <>
+                {t("contact.send")} <Send size={15} />
+              </>
+            )}
           </button>
         </motion.form>
       </div>
@@ -134,8 +166,16 @@ export function Contact() {
 }
 
 function Field({
-  label, name, type, placeholder,
-}: { label: string; name: string; type: string; placeholder: string }) {
+  label,
+  name,
+  type,
+  placeholder,
+}: {
+  label: string;
+  name: string;
+  type: string;
+  placeholder: string;
+}) {
   return (
     <div>
       <label className="text-xs font-mono uppercase tracking-wider text-muted-foreground">

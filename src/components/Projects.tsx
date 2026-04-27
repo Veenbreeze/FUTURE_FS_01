@@ -8,36 +8,47 @@ export function Projects() {
 
   const projects = [
     {
-      title: "TaskFlow — Productivity App",
-      desc: lang === "sw"
-        ? "Programu kamili ya kusimamia kazi yenye usawazishaji wa wakati halisi, mbao za drag-and-drop na ushirikiano wa timu. JWT auth na ufikiaji wa kulingana na jukumu."
-        : "Full-stack task manager with real-time sync, drag-and-drop boards, and team collaboration. JWT auth and role-based access.",
-      tech: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
-      demo: "#", github: "#",
+      title: "Hospital Management System",
+      desc:
+        lang === "sw"
+          ? "Mfumo wa Usimamizi wa Hospitali (Meditrack) ni jukwaa kamili la usimamizi wa huduma za afya lililobuniwa kurahisisha huduma kwa wagonjwa, ufuatiliaji wa dawa, na uratibu wa wahudumu wa afya"
+          : "Hospital Management System** (Meditrack) is a complete healthcare management platform designed to streamline patient care, medication tracking, and caregiver coordination",
+      tech: ["Django", "HTML", "CSS", "JavaScript", "Bootstrap", "postgreSQL", "tailwind"],
+      demo: "https://github.com/Veenbreeze/hospital-system",
+      github: "https://github.com/Veenbreeze/hospital-system",
       color: "from-blue-500/20 to-violet-500/20",
     },
     {
-      title: "ShopWave — E-commerce",
-      desc: lang === "sw"
-        ? "Duka la kisasa lenye Stripe checkout, utafutaji wa bidhaa, kikapu cha nguvu, na dashibodi ya msimamizi kwa usimamizi wa hisa."
-        : "Modern storefront with Stripe checkout, product search, dynamic cart, and an admin dashboard for inventory management.",
-      tech: ["React", "Express", "MySQL", "Stripe API", "Tailwind"],
-      demo: "#", github: "#",
+      title: "Abode Harmony — Property Management System",
+      desc:
+        lang === "sw"
+          ? "Abode Harmony ni mfumo wa usimamizi wa mali uliotengenezwa kwa kutumia React na TypeScript, unaowawezesha wamiliki wa nyumba na wapangaji kusimamia mali, malipo, na maombi kwa ufanisi."
+          : "Abode Harmony is a React and TypeScript property management system for landlords and tenants to manage properties, payments, and requests efficiently",
+      tech: ["TypeScript", "React", "Tailwind", "Stripe API"],
+      demo: "https://github.com/Veenbreeze/abode-harmony-83",
+      github: "https://github.com/Veenbreeze/abode-harmony-83",
       color: "from-violet-500/20 to-fuchsia-500/20",
     },
     {
-      title: "DevConnect — Social Platform",
-      desc: lang === "sw"
-        ? "Jukwaa la jamii kwa watengenezaji — wasifu, machapisho, kufuata, na mazungumzo ya moja kwa moja. Imeboreshwa kwa kasi na ufikivu."
-        : "A community platform for developers — profiles, posts, follows, and a live chat. Optimized for speed and accessibility.",
-      tech: ["React", "Node.js", "MongoDB", "REST API", "JWT"],
-      demo: "#", github: "#",
+      title: "RoomSync — Hostel Management System",
+      desc:
+        lang === "sw"
+          ? "RoomSync ni mfumo wa kisasa wa usimamizi wa hosteli/vyumba uliobuniwa kurahisisha uendeshaji wa malazi. Husaidia kusimamia vyumba, wapangaji, na uhifadhi (bookings) kwa ufanisi, na kutoa jukwaa lililoandaliwa vizuri kwa shughuli za hosteli au mabweni."
+          : "RoomSync is a modern Hostel/Room Management System designed to simplify accommodation administration. It helps manage rooms, tenants, and bookings efficiently, providing an organized platform for hostel or dormitory operations.",
+      tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
+      demo: "https://github.com/Veenbreeze/roomsync",
+      github: "https://github.com/Veenbreeze/roomsync",
       color: "from-cyan-500/20 to-blue-500/20",
     },
   ];
 
   return (
-    <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} className="section-projects">
+    <Section
+      id="projects"
+      eyebrow={t("projects.eyebrow")}
+      title={t("projects.title")}
+      className="section-projects"
+    >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p, i) => (
           <motion.article

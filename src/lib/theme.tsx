@@ -8,7 +8,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
-    const stored = (typeof localStorage !== "undefined" && localStorage.getItem("theme")) as Theme | null;
+    const stored = (typeof localStorage !== "undefined" &&
+      localStorage.getItem("theme")) as Theme | null;
     const initial: Theme = stored === "light" || stored === "dark" ? stored : "dark";
     setThemeState(initial);
   }, []);
@@ -22,7 +23,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = (t: Theme) => {
     setThemeState(t);
-    try { localStorage.setItem("theme", t); } catch {}
+    try {
+      localStorage.setItem("theme", t);
+    } catch {}
   };
   const toggle = () => setTheme(theme === "dark" ? "light" : "dark");
 

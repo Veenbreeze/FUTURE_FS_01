@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Code2, Rocket, Target } from "lucide-react";
 import { Section } from "./Section";
-import profilePic from "@/assets/profile.jpg";
+import profilePic from "@/assets/WhatsApp Image 2026-04-26 at 19.29.10.jpeg";
 import { useI18n } from "@/lib/i18n";
 
 export function About() {
@@ -13,7 +13,12 @@ export function About() {
   ];
 
   return (
-    <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")} className="section-about">
+    <Section
+      id="about"
+      eyebrow={t("about.eyebrow")}
+      title={t("about.title")}
+      className="section-about"
+    >
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}

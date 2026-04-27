@@ -15,7 +15,10 @@ export const translations: Dict = {
   "nav.hire": { en: "Hire me", sw: "Niajiri" },
 
   // Hero
-  "hero.badge": { en: "Available for internships & junior roles", sw: "Napatikana kwa mafunzo na kazi za awali" },
+  "hero.badge": {
+    en: "Available for internships & junior roles",
+    sw: "Napatikana kwa mafunzo na kazi za awali",
+  },
   "hero.greet": { en: "Hi, I'm ", sw: "Habari, mimi ni " },
   "hero.role1": { en: "Full Stack", sw: "Full Stack" },
   "hero.role2": { en: "Developer.", sw: "Mtengenezaji." },
@@ -32,7 +35,10 @@ export const translations: Dict = {
 
   // About
   "about.eyebrow": { en: "About me", sw: "Kunihusu" },
-  "about.title": { en: "Building the web, one commit at a time.", sw: "Najenga wavuti, hatua moja baada ya nyingine." },
+  "about.title": {
+    en: "Building the web, one commit at a time.",
+    sw: "Najenga wavuti, hatua moja baada ya nyingine.",
+  },
   "about.openToWork": { en: "Open to work", sw: "Naomba kazi" },
   "about.p1a": { en: "I'm a passionate ", sw: "Mimi ni " },
   "about.p1role": { en: "Full Stack Web Developer", sw: "Mtengenezaji wa Tovuti wa Full Stack" },
@@ -49,11 +55,20 @@ export const translations: Dict = {
     sw: "Lengo langu? Kujiunga na timu ambapo ninaweza kukua, kuchangia kwa maana, na kusaidia kujenga bidhaa watu wanazopenda.",
   },
   "about.v1.t": { en: "Clean code", sw: "Msimbo safi" },
-  "about.v1.d": { en: "I write readable, maintainable code that scales with the product.", sw: "Naandika msimbo unaosomeka na unaoweza kudumishwa." },
+  "about.v1.d": {
+    en: "I write readable, maintainable code that scales with the product.",
+    sw: "Naandika msimbo unaosomeka na unaoweza kudumishwa.",
+  },
   "about.v2.t": { en: "Ship fast", sw: "Toa haraka" },
-  "about.v2.d": { en: "Bias for action — iterate quickly, learn from real users.", sw: "Kupendelea hatua — kurudia haraka, kujifunza kutoka kwa watumiaji." },
+  "about.v2.d": {
+    en: "Bias for action — iterate quickly, learn from real users.",
+    sw: "Kupendelea hatua — kurudia haraka, kujifunza kutoka kwa watumiaji.",
+  },
   "about.v3.t": { en: "Detail obsessed", sw: "Makini na undani" },
-  "about.v3.d": { en: "Every pixel, every interaction, every millisecond matters.", sw: "Kila pikseli, kila mwingiliano, kila millisekunde ni muhimu." },
+  "about.v3.d": {
+    en: "Every pixel, every interaction, every millisecond matters.",
+    sw: "Kila pikseli, kila mwingiliano, kila millisekunde ni muhimu.",
+  },
 
   // Skills
   "skills.eyebrow": { en: "Skills", sw: "Ujuzi" },
@@ -73,7 +88,10 @@ export const translations: Dict = {
   "exp.eyebrow": { en: "Experience", sw: "Uzoefu" },
   "exp.title": { en: "Where I'm growing.", sw: "Pale ninapokua." },
   "exp.present": { en: "Present", sw: "Sasa" },
-  "exp.role": { en: "Full Stack Web Development Intern", sw: "Mwanafunzi wa Full Stack Web Development" },
+  "exp.role": {
+    en: "Full Stack Web Development Intern",
+    sw: "Mwanafunzi wa Full Stack Web Development",
+  },
 
   // Contact
   "contact.eyebrow": { en: "Get in touch", sw: "Wasiliana nami" },
@@ -86,11 +104,20 @@ export const translations: Dict = {
   "contact.email": { en: "Email", sw: "Barua pepe" },
   "contact.message": { en: "Message", sw: "Ujumbe" },
   "contact.namePh": { en: "Your name", sw: "Jina lako" },
-  "contact.msgPh": { en: "Tell me about your project or opportunity…", sw: "Niambie kuhusu mradi au fursa yako…" },
+  "contact.msgPh": {
+    en: "Tell me about your project or opportunity…",
+    sw: "Niambie kuhusu mradi au fursa yako…",
+  },
   "contact.send": { en: "Send message", sw: "Tuma ujumbe" },
   "contact.sending": { en: "Sending…", sw: "Inatuma…" },
-  "contact.success": { en: "Message sent! I'll get back to you soon.", sw: "Ujumbe umetumwa! Nitakujibu hivi karibuni." },
-  "contact.error": { en: "Couldn't send message. Please try again or email me directly.", sw: "Imeshindwa kutuma. Tafadhali jaribu tena au nitumie barua pepe moja kwa moja." },
+  "contact.success": {
+    en: "Message sent! I'll get back to you soon.",
+    sw: "Ujumbe umetumwa! Nitakujibu hivi karibuni.",
+  },
+  "contact.error": {
+    en: "Couldn't send message. Please try again or email me directly.",
+    sw: "Imeshindwa kutuma. Tafadhali jaribu tena au nitumie barua pepe moja kwa moja.",
+  },
 
   // Footer
   "footer.copy": { en: "Designed & built with care.", sw: "Imeundwa na kujengwa kwa umakini." },
@@ -102,12 +129,15 @@ const I18nCtx = createContext<Ctx | null>(null);
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
-    const stored = (typeof localStorage !== "undefined" && localStorage.getItem("lang")) as Lang | null;
+    const stored = (typeof localStorage !== "undefined" &&
+      localStorage.getItem("lang")) as Lang | null;
     if (stored === "en" || stored === "sw") setLangState(stored);
   }, []);
   const setLang = (l: Lang) => {
     setLangState(l);
-    try { localStorage.setItem("lang", l); } catch {}
+    try {
+      localStorage.setItem("lang", l);
+    } catch {}
   };
   const t = (k: keyof typeof translations) => translations[k]?.[lang] ?? String(k);
   return <I18nCtx.Provider value={{ lang, setLang, t }}>{children}</I18nCtx.Provider>;
