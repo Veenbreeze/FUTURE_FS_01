@@ -66,7 +66,7 @@ export function Hero() {
             {t("hero.contactMe")}
           </a>
           <a
-            href="/resume.pdf"
+            href={`${import.meta.env.BASE_URL}resume.pdf`}
             download="Victor-io-Resume.pdf"
             className="inline-flex items-center gap-2 rounded-full glass px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
           >

@@ -80,7 +80,7 @@ export function Navbar() {
             </button>
 
             <a
-              href="/resume.pdf"
+              href={`${import.meta.env.BASE_URL}resume.pdf`}
               download="Victor-io-Resume.pdf"
               className="hidden md:inline-flex items-center rounded-full glass px-4 py-2 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
             >
